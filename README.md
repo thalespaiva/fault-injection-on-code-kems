@@ -108,11 +108,13 @@ much the same (in general lines).
 To compile the code, run the following from the project's root directory:
 
 ```terminal
-cmake -B build
+cmake -B build && make -C build
 ```
 
+This will output the executable for reproducing the attack on the schoolbook 
+multiplication of HQC, located at ```build/hqc/fia_simulation/fia_simulation_hqc_1```.
 Once you finish, you will have to run the corresponding ```make``` command for
-BIKE and HQC, depending on the attack.
+the remaining attacks.
 
 #### Attack on HQC's polynomial multiplication
 
@@ -125,29 +127,40 @@ $(pwd)/build/hqc/fia_simulation/
 Under the name
 
 ```terminal
-fia_simulation_cbz_hqc_1
+fia_simulation_hqc_1
 ```
 
 And with usage as follows:
 
 ```terminal
-Usage: ./fia_simulation_cbz_hqc_1 <seed>
+Usage: ./fia_simulation_hqc_1 <seed> <n_decaps>
 ```
 
-To produce a seed on any desired value, simply map the output of the previous command to a csv file, preferably with the name of the form
+To produce a seed for any desired value, simply map the output of the previous command to a CSV file, preferably with the name of the form
 
 ```terminal
-./build/hqc/fia_simulation/fia_simulation_hqc_1 <value> >> hqc1_seed<value>.csv
+./build/hqc/fia_simulation/fia_simulation_hqc_1 <value> <n_decaps> >> hqc1_seed<value>.csv
 ```
 
-The rest of the experiments follows the same step by step.
+The rest of the experiments follow the same step-by-step.
 
 #### Attack on HQC's vector addition
+
+To compile the code, run the following command from the ```hqc/``` directory:
+```terminal
+cmake -B tmp_build_hqc_avx256 -DCMAKE_BUILD_TYPE=Release -DHQC_ARCH=x86_64 -DHQC_X86_IMPL=avx256
+```
+
+This will be important to generate the dataset for the attack on HQC's vector addition faster. 
+Then, run the command
+```terminal
+make -C tmp_build_hqc_avx256
+```
 
 The executable is located at:
 
 ```terminal
-$(pwd)/build/hqc/fia_simulation
+$(pwd)/hqc/tmp_build_hqc_avx256/fia_simulation
 ```
 
 Under the name
@@ -159,7 +172,7 @@ fia_simulation_hqc_1
 And with usage as follows:
 
 ```terminal
-Usage: ./fia_simulation_hqc_1 <n_decaps>
+Usage: ./fia_simulation_hqc_1 <seed> <n_decaps>
 ```
 
 The corresponding results are located at ```$(pwd)/results/hqc/1fault_vect_add/```.
@@ -168,11 +181,10 @@ The corresponding results are located at ```$(pwd)/results/hqc/1fault_vect_add/`
 
 You can reproduce this (and the other attacks) by simply running the
 corresponding scripts in the ```scripts/``` directory.
-Here, we give a more detailed description for the compilation guide.
-To run this attack, execute the following command:
+To run this attack, execute the following command from the repository's root:
 
 ```terminal
-make -C build 
+cd bike/ && cmake -B build && cmake -B build 
 ```
 
 An executable named ```bike-fia-simulation``` will be located in ```fia_on_code_kems/bike/build```.
@@ -211,7 +223,7 @@ n_challenges,distance,spec_h0,spec_e0_estimator,spec_h1,spec_e1_estimator
 
 #### Attack on BIKE-flip iteration
 
-To run this attack, execute the following command:
+To run this attack, execute the following command from the repository's root:
 
 ```terminal
 make -C bike-new-bikeflip
@@ -261,7 +273,7 @@ python3 key_recovery/spec_rec.py
 You will observe the execution of the attack on each dataset.
 The file contains the scripts for running all the attacks in the main function.
 If you want to customize it by running only one of the presented attacks, simply
-comment all the others in the main function.
+comment out all the others in the main function.
 
 To run the attack on HQC polynomial multiplication, we provide a Sage script that
 can also be executed from the root directory of this repository. You can run it
