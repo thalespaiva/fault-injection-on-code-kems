@@ -82,7 +82,6 @@ To reproduce our experiments, we make use of the following tools:
 1. CMake version 3.50 (or higher)
 2. gcc
 3. Python3 and the dependencies listed in ```requirements.txt```
-4. Sage
 
 ### The main script for generating the dataset
 
@@ -275,10 +274,10 @@ The file contains the scripts for running all the attacks in the main function.
 If you want to customize it by running only one of the presented attacks, simply
 comment out all the others in the main function.
 
-To run the attack on HQC polynomial multiplication, we provide a Sage script that
+To run the attack on HQC polynomial multiplication, we provide a Python script that
 can also be executed from the root directory of this repository. You can run it
 as follows:
 
 ```terminal
-sage key_recovery/hqc_fia_schoolbook_key_recovery.sage
+python3 key_recovery/hqc_fia_schoolbook_key_recovery.py
 ```

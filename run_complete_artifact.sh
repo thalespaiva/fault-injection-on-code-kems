@@ -22,6 +22,5 @@ echo "Running the attacks"
 python3 key_recovery/spec_rec.py
 
 # This last step for key recovery uses sage to estimate attack cost.
-# sage --version: 10.9
 # python --version: Python 3.14.7
-python key_recovery/hqc_fia_schoolbook_key_recovery.sage
+python key_recovery/hqc_fia_schoolbook_key_recovery.py

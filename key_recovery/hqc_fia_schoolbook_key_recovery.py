@@ -1,6 +1,8 @@
-from sage.all import *
+# from sage.all import *
 import pandas as pd
 from ast import literal_eval
+
+import math
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -88,11 +90,11 @@ def test_if_key_recovery_is_possible(datafile, optimized=False):
         return None
 
     n_zeros_needed = len(y_candidate_support)
-    complexity = 1 / (binomial(n - w, n_zeros_needed)/binomial(n, n_zeros_needed))
+    complexity = 1 / (math.comb(n - w, n_zeros_needed)/math.comb(n, n_zeros_needed))
     # print(f'[* {datafile}] Attack cost = ', numerical_approx(complexity))
 
     # return [numerical_approx(complexity), n - len(y_candidate_support)]
-    return numerical_approx(complexity)
+    return complexity
 
 
 
