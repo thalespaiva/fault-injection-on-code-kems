@@ -120,25 +120,19 @@ the remaining attacks.
 The executable is located at:
 
 ```terminal
-$(pwd)/build/hqc/fia_simulation/
+./build/hqc/fia_simulation/fia_simulation_cbz_hqc_1
 ```
 
-Under the name
-
+Usage:
 ```terminal
-fia_simulation_hqc_1
-```
-
-And with usage as follows:
-
-```terminal
-Usage: ./fia_simulation_hqc_1 <seed> <n_decaps>
+$ ./build/hqc/fia_simulation/fia_simulation_cbz_hqc_1
+Usage: ./fia_simulation_cbz_hqc_1 <seed>
 ```
 
 To produce a seed for any desired value, simply map the output of the previous command to a CSV file, preferably with the name of the form
 
 ```terminal
-./build/hqc/fia_simulation/fia_simulation_hqc_1 <value> <n_decaps> >> hqc1_seed<value>.csv
+./build/hqc/fia_simulation/fia_simulation_cbz_hqc_1 <seed> >> hqc1_seed<seed>.csv
 ```
 
 The rest of the experiments follow the same step-by-step.
