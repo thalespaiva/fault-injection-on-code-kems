@@ -2,7 +2,7 @@ import pandas as pd
 
 N_PARTS = 10
 
-dfs = [pd.read_csv('../../results/bike-new-bikeflip/exp1_raw/bike_new_bikeflip1_seed1_part%i.csv.xz' % i) for i in range(1, N_PARTS + 1)]
+dfs = [pd.read_csv('results/bike-new-bikeflip/bike_new_bikeflip1_seed1_part%i.csv' % i) for i in range(1, N_PARTS + 1)]
 
 dfs = [df[df.n_challenges == 2000000] for df in dfs]
 dfs = [df.drop(columns=['spec_e0_estimator', 'spec_e1_estimator']) for df in dfs]
@@ -39,7 +39,7 @@ for i in range(1, N_PARTS + 1):
     # df = consolidated
 
 df = consolidated
-df.to_csv('../../results/bike-new-bikeflip/bike_new_bikeflip1_seed1.csv', index=False)
+df.to_csv('results/bike-new-bikeflip/bike_new_bikeflip1_seed1.csv', index=False)
 
 # sns.histplot(df[df.n_challenges == max(df.n_challenges)], x='spec_e0_estimator', hue='spec_h0')
 
