@@ -2,6 +2,10 @@
 
 echo "Running the complete artifact for the paper"
 echo "Generating the corresponding data"
+
+cmake -B build
+make -C build
+
 echo "1. HQC's polynomial multiplication"
 ./scripts/run_hqc_fia_simulation_data_generation_schoolbook_1fault.sh
 
@@ -15,7 +19,7 @@ echo "3. BIKE's BGF threshold"
 echo "4. BIKE's BIKE-flip"
 ./scripts/run_bike_bikeflip_fia_simulation_data_generation.sh
 echo "Merging BIKE-flip dataset"
-python3 merge.py
+python3 /results/bike-new-bikeflip/merge.py
 
 echo "Finished the data generation phase"
 echo "Running the attacks"
