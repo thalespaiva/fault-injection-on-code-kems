@@ -19,7 +19,7 @@ echo "3. BIKE's BGF threshold"
 echo "4. BIKE's BIKE-flip"
 ./scripts/run_bike_bikeflip_fia_simulation_data_generation.sh
 echo "Merging BIKE-flip dataset"
-python3 /results/bike-new-bikeflip/merge.py
+python3 results/bike-new-bikeflip/merge.py
 echo "[+] Cleaning partial files of BIKE-flip attack"
 rm -rf results/bike-new-bikeflip/bike_new_bikeflip1_seed1_part{1..10}.csv
 
