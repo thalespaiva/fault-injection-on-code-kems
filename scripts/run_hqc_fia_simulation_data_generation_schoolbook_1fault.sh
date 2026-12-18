@@ -3,6 +3,8 @@ set -euo pipefail
 
 mkdir -p results/hqc/1fault_schoolbook_mul
 
+cmake -B build
+
 max_jobs=5
 total_seeds=50
 

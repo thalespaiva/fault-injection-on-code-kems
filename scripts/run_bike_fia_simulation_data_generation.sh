@@ -3,6 +3,9 @@ set -euo pipefail
 
 mkdir -p results/bike
 
+cmake -B build
+make -C build
+
 max_jobs=5
 total_seeds=10
 trials=5000000
