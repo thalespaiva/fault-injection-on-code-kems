@@ -1,10 +1,15 @@
 cmake_minimum_required(VERSION 3.21)
 
-file(GLOB BENCH_SRCS
+if(HQC_X86_IMPL STREQUAL "avx256")
+    set(BENCH_SRCS
         "${CMAKE_CURRENT_SOURCE_DIR}/fia_simulation.c"
+    )
+else()
+    set(BENCH_SRCS
         "${CMAKE_CURRENT_SOURCE_DIR}/fia_simulation_cbz.c"
-        # "${CMAKE_CURRENT_SOURCE_DIR}/gen_hw_s_plot_data.c"
-)
+    )
+endif()
+
 
 foreach(variant IN LISTS VARIANTS)
     string(REPLACE "-" "_" safe_var ${variant})
