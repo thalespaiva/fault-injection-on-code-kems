@@ -83,6 +83,15 @@ To reproduce our experiments, we make use of the following tools:
 2. gcc
 3. Python3 and the dependencies listed in ```requirements.txt```
 
+_Disclaimer_: we are running the experiments in a Linux-based machine and we
+have tested using Debian 13 and Ubuntu 24 (in WSL). For the latter,
+additional packages might be needed in the case of a brand-new installation,
+e.g., by running
+
+```terminal
+sudo apt install build-essential libgmp-dev libgf2x-dev libssl-dev
+```
+
 ### The main script for generating the dataset
 
 It is important to notice that to generate all the data, it would
@@ -110,7 +119,7 @@ To compile the code, run the following from the project's root directory:
 cmake -B build && make -C build
 ```
 
-This will output the executable for reproducing the attack on the schoolbook 
+This will output the executable for reproducing the attack on the schoolbook
 multiplication of HQC, located at ```build/hqc/fia_simulation/fia_simulation_hqc_1```.
 Once you finish, you will have to run the corresponding ```make``` command for
 the remaining attacks.
@@ -124,6 +133,7 @@ The executable is located at:
 ```
 
 Usage:
+
 ```terminal
 $ ./build/hqc/fia_simulation/fia_simulation_cbz_hqc_1
 Usage: ./fia_simulation_cbz_hqc_1 <seed>
@@ -140,12 +150,14 @@ The rest of the experiments follow the same step-by-step.
 #### Attack on HQC's vector addition
 
 To compile the code, run the following command from the ```hqc/``` directory:
+
 ```terminal
 cmake -B tmp_build_hqc_avx256 -DCMAKE_BUILD_TYPE=Release -DHQC_ARCH=x86_64 -DHQC_X86_IMPL=avx256
 ```
 
-This will be important to generate the dataset for the attack on HQC's vector addition faster. 
+This will be important to generate the dataset for the attack on HQC's vector addition faster.
 Then, run the command
+
 ```terminal
 make -C tmp_build_hqc_avx256
 ```
